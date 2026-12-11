@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>קבלה והחזרה של רכב</title>
+<style>body{font-family:Arial,sans-serif;background:#F3F5F7;color:#16324A;text-align:center;padding:70px 16px;font-size:17px}</style>
+</head>
+<body>
+<div id="msg">טוען את הטופס...</div>
+<script>
+var YAM_API = "https://script.google.com/macros/s/AKfycbwRRqWndqgCNo-DIYnh66ZhwUbnavk8mD98RNEcVT7OknMW1GBeiH5GlXGHtXoXZcY/exec";
+function yamLoad(n) {
+  fetch(YAM_API + "?page=formraw", {cache: "no-store", credentials: "omit"})
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (h) { document.open(); document.write(h); document.close(); })
+    .catch(function () {
+      if (n < 2) { setTimeout(function () { yamLoad(n + 1); }, 1500); return; }
+      document.getElementById("msg").innerHTML = 'לא ניתן לטעון את הטופס. בדקו את החיבור לאינטרנט ו<a href="">נסו שוב</a>.';
+    });
+}
+yamLoad(0);
+</script>
+</body>
+</html>
